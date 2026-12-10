@@ -23,6 +23,17 @@ orgs.newOrg('technology.tm4e', 'eclipse-tm4e') {
   _repositories+:: [
     // see https://otterdog.readthedocs.io/en/latest/reference/organization/repository/#repository
     orgs.newRepo('tm4e') {
+      actions_policies+: [
+        // allow the PR title check and labeler, see https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+        orgs.newRepoActionsPolicy('validate_pr') {
+          include_workflows: [
+            ".github/workflows/validate_pr.yml"
+          ],
+          allowed_events: [
+            "pull_request_target"
+          ],
+        },
+      ],
       allow_merge_commit: false,
       code_scanning_default_setup_enabled: false,  # we are using custom CodeQL workflow which is the preferred way
       delete_branch_on_merge: false,
